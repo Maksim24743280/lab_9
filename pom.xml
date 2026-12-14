@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- Версия модели POM -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Идентификатор организации/пакета проекта -->
+    <groupId>com.example</groupId>
+    <!-- Имя артефакта проекта -->
+    <artifactId>java-10</artifactId>
+    <!-- Версия проекта -->
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <!-- Кодировка исходных файлов -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- Базовые графические компоненты JavaFX (кнопки, поля ввода, панели) -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>25</version>
+        </dependency>
+        <!-- Поддержка загрузки и связывания FXML-разметки с контроллерами -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>25</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Плагин компилятора Maven с таргетом на Java 25 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <release>25</release>
+                </configuration>
+            </plugin>
+            <!-- Плагин для удобного запуска JavaFX-приложений через команду mvn javafx:run -->
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <!-- Класс запуска по умолчанию (можно переопределять через -Djavafx.mainClass=...) -->
+                    <mainClass>com.example.calculator.CalculatorApp</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Корневой контейнер VBox с отступами, привязанный к контроллеру CalculatorController -->
+<VBox spacing="10" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.calculator.CalculatorController">
+    <!-- Внутренние отступы от краёв окна по 15 пикселей -->
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <!-- Строка состояния для отображения текущего выражения или ошибки деления на ноль -->
+    <Label fx:id="statusLabel" text="Готов к работе" style="-fx-text-fill: #555555; -fx-font-size: 13px;"/>
+
+    <!-- Поле вывода и ввода чисел (нередактируемое напрямую мышью, ввод контролируется кодом) -->
+    <TextField fx:id="displayField" text="0" alignment="CENTER_RIGHT" editable="false"
+               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <!-- Сетка кнопок калькулятора; VBox.vgrow="ALWAYS" позволяет сетке растягиваться при изменении размера окна -->
+    <GridPane hgap="8" vgap="8" VBox.vgrow="ALWAYS">
+        <!-- Настройка 4 колонок с равной долей ширины (по 25% каждая) -->
+        <columnConstraints>
+            <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+            <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+            <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+            <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+        </columnConstraints>
+        <!-- Настройка 5 строк с равной долей высоты (по 20% каждая) -->
+        <rowConstraints>
+            <RowConstraints percentHeight="20" vgrow="ALWAYS"/>
+            <RowConstraints percentHeight="20" vgrow="ALWAYS"/>
+            <RowConstraints percentHeight="20" vgrow="ALWAYS"/>
+            <RowConstraints percentHeight="20" vgrow="ALWAYS"/>
+            <RowConstraints percentHeight="20" vgrow="ALWAYS"/>
+        </rowConstraints>
+
+        <!-- Строка 0: Очистка, Смена знака, Стирание символа, Деление -->
+        <Button text="C" onAction="#onClearClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Button text="+/-" onAction="#onSignClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Button text="⌫" onAction="#onBackspaceClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px;" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <Button text="/" onAction="#onOperatorClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px;" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+        <!-- Строка 1: 7, 8, 9, Умножение -->
+        <Button text="7" onAction="#onDigitClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <Button text="8" onAction="#onDigitClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Button text="9" onAction="#onDigitClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px;" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <Button text="*" onAction="#onOperatorClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px;" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+        <!-- Строка 2: 4, 5, 6, Вычитание -->
+        <Button text="4" onAction="#onDigitClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Button text="5" onAction="#onDigitClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px;" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Button text="6" onAction="#onDigitClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px;" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+        <Button text="-" onAction="#onOperatorClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px;" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+        <!-- Строка 3: 1, 2, 3, Сложение -->
+        <Button text="1" onAction="#onDigitClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px;" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <Button text="2" onAction="#onDigitClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px;" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        <Button text="3" onAction="#onDigitClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px;" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+        <Button text="+" onAction="#onOperatorClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px;" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+
+        <!-- Строка 4: 0 (на две колонки), Точка, Равно -->
+        <Button text="0" onAction="#onDigitClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px;" GridPane.columnIndex="0" GridPane.rowIndex="4" GridPane.columnSpan="2"/>
+        <Button text="." onAction="#onDotClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px;" GridPane.columnIndex="2" GridPane.rowIndex="4"/>
+        <Button text="=" onAction="#onEqualsClick" maxWidth="Infinity" maxHeight="Infinity" style="-fx-font-size: 16px; -fx-background-color: #d0e8ff;" GridPane.columnIndex="3" GridPane.rowIndex="4"/>
+    </GridPane>
+</VBox>
